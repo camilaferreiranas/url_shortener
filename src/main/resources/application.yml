@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: url_shortener
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/url-mongodb
+      auto-index-creation: true

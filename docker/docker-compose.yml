@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: url-mongodb
+    restart: unless-stopped
+
+    command: ["mongod", "--bind_ip_all", "--noauth"]
+
+    ports:
+      - "27017:27017"
+
+    volumes:
+      - mongodb_data:/data/db
+
+    networks:
+      - url-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  url-network:
+    driver: bridge
